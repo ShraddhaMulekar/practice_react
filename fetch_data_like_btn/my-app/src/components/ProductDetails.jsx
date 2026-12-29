@@ -9,7 +9,7 @@ export const ProductDetails = () => {
   if (products.error) return <h1>error..</h1>;
 
   return (
-     <>
+    <>
       <p>category: {products.data.category}</p>
       <img src={products.data.image} width="150" />
       <h2>Title:{products.data.title}</h2>
@@ -17,7 +17,7 @@ export const ProductDetails = () => {
       <h3>Price: ₹{products.data.price}</h3>
       <p>Rate: {products.data.rating.rate}</p>
       <p>Count: {products.data.rating.count}</p>
-
+      <button>Add to Wistlist</button>
     </>
   );
 };
