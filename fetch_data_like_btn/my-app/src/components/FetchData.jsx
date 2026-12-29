@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export const FetchData = () => {
   const [products, setProducts] = useState({
@@ -6,6 +8,8 @@ export const FetchData = () => {
     loading: true,
     error: null,
   });
+
+  const {id} = useParams()
 
   const fetchProducts = async () => {
     try {
@@ -29,8 +33,8 @@ export const FetchData = () => {
     fetchProducts();
   }, []);
 
-  const handleDetailButton = (id)=>{
-    console.log({id})
+  const handleDetailButton = ()=>{
+    console.log("button clicked")
   }
 
   if (products.loading) return <h1>Loading..</h1>;
@@ -39,13 +43,17 @@ export const FetchData = () => {
   return (
     <>
       {products?.data?.map((product) => (
-        <card key={product.id}>
-          <h3>{product.category}</h3>
-          <img src={product.image} alt={product.id} />
-          <p>{product.title}</p>
-          <p>₹{product.price}</p>
-          <button onClick={handleDetailButton}>More Detail</button>
-        </card>
+        <div key={product.id} className="flex flex-row">
+            <div>
+                <h3>{product.category}</h3>
+                <img src={product.image} alt={product.id} className="w-70 h-70" />
+                <p>{product.title}</p>
+                <p>₹{product.price}</p>
+                <Link to={`/product/${product.id}`} >More Detail</Link>
+                <hr />
+                <br />
+            </div>
+        </div>
       ))}
     </>
   );
