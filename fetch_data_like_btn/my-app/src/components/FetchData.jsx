@@ -29,7 +29,10 @@ export const FetchData = () => {
     fetchProducts();
   }, []);
 
-  console.log(products);
+  const handleDetailButton = (id)=>{
+    console.log({id})
+  }
+
   if (products.loading) return <h1>Loading..</h1>;
   if (products.error) return <h1>Error here..</h1>;
 
@@ -40,7 +43,8 @@ export const FetchData = () => {
           <h3>{product.category}</h3>
           <img src={product.image} alt={product.id} />
           <p>{product.title}</p>
-          <p>Rs.{product.price}</p>
+          <p>₹{product.price}</p>
+          <button onClick={handleDetailButton}>More Detail</button>
         </card>
       ))}
     </>
