@@ -9,7 +9,7 @@ function App() {
     <Router>
       <Routes>
         <Route path='/' element={<FetchData />} />
-        <Route path='/product/{id}' element={<ProductDetails />} />
+        <Route path='/product/:id' element={<ProductDetails />} />
       </Routes>
     </Router>
   )
