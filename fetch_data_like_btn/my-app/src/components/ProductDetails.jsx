@@ -28,7 +28,7 @@ export const ProductDetails = () => {
       <p>Rate: {products.data.rating.rate}</p>
       <p>Count: {products.data.rating.count}</p>
       <button onClick={()=>handleCart(products.data.id)}>
-        {carts.includes(products.data.id) ? "Added successful 👍🏻" : "🛒Add to Cart"}
+        {carts.includes(products.data.id) ? "Added successful👍🏻" : "🛒Add to Cart"}
       </button>
     </>
   );
