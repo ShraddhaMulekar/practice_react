@@ -17,9 +17,20 @@ export const FetchData = () => {
     }
   };
 
+  const handleShare = async(id)=>{
+    const productURL = `${window.location.origin}/product/${id}`
+    if(navigator.share){
+      await navigator.share({
+        title:"check product here..",
+        url: productURL
+      })
+    }
+  }
+
+
   const handleCommit = (e, id) => {
     e.preventDefault();
-    
+
     const newComment = commentInput[id]?.trim();
     if(!newComment) return
 
@@ -57,6 +68,8 @@ export const FetchData = () => {
             <button onClick={() => handleLikeBtn(product.id)}>
               {liked.includes(product.id) ? "❤️ Liked" : "🤍 Like"}
             </button>
+            <br />
+            <button onClick={()=>handleShare(product.id)}>Share</button>
             <form onSubmit={(e) => handleCommit(e, product.id)}>
               <input
                 type="text"
