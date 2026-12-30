@@ -4,6 +4,9 @@ import { useState } from "react";
 
 export const FetchData = () => {
   const [liked, setLiked] = useState([]);
+  const [comments, setComments] = useState({});
+  const [commentInput, setCommentInput] = useState("");
+
   const products = useFetch("/products");
 
   const handleLikeBtn = (id) => {
@@ -12,6 +15,30 @@ export const FetchData = () => {
     } else {
       setLiked([...liked, id]);
     }
+  };
+
+  const handleCommit = (e, id) => {
+    e.preventDefault();
+    
+    const newComment = commentInput[id]?.trim();
+    if(!newComment) return
+
+    setComments((prev) => ({
+      ...prev,
+      [id]: [...(prev[id] || []), newComment],
+    }));
+
+    setCommentInput((prev) => ({
+      ...prev,
+      [id]: "",
+    }));
+  };
+
+  const handleCommitInput = (e, id) => {
+    setCommentInput((prev) => ({
+      ...prev,
+      [id]: e.target.value,
+    }));
   };
 
   if (products.loading) return <h1>Loading..</h1>;
@@ -30,6 +57,21 @@ export const FetchData = () => {
             <button onClick={() => handleLikeBtn(product.id)}>
               {liked.includes(product.id) ? "❤️ Liked" : "🤍 Like"}
             </button>
+            <form onSubmit={(e) => handleCommit(e, product.id)}>
+              <input
+                type="text"
+                placeholder="write comment here.."
+                value={commentInput[product.id] || ""}
+                onChange={(e)=>handleCommitInput(e,product.id)}
+              />
+              <button type="submit">Add Comment</button>
+            </form>
+            <div>
+              <h4>Comments:</h4>
+              {comments[product.id]?.map((comment, index) => (
+                <p key={index}>{comment}</p>
+              ))}
+            </div>
             <hr />
             <br />
           </div>
